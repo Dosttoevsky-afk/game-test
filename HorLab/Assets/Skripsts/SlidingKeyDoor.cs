@@ -113,5 +113,12 @@ namespace DoorScript
                 Debug.Log("Для этой двери нужен ключ: " + requiredKeyType);
             }
         }
+        public void UnlockWithCode()
+        {
+            unlocked = true;
+            isOpen = true;
+
+            Debug.Log("Дверь открыта правильным цветовым кодом!");
+        }
     }
 }

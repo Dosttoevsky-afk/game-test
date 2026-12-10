@@ -10,6 +10,9 @@ namespace CameraDoorScript
         public KeyInventory inventory;
         public Camera playerCamera;
 
+        [Header("Цветовой замок")]
+        public ColorCodeLock colorCodeLock;
+
         void Start()
         {
             if (inventory == null)
@@ -31,6 +34,14 @@ namespace CameraDoorScript
         {
             if (playerCamera == null)
                 return;
+
+            if (colorCodeLock != null && colorCodeLock.IsOpen)
+            {
+                if (text != null)
+                    text.SetActive(false);
+
+                return;
+            }
 
             Ray ray = new Ray(
                 playerCamera.transform.position,
@@ -68,7 +79,18 @@ namespace CameraDoorScript
                         text.SetActive(true);
 
                     if (Input.GetKeyDown(KeyCode.E))
-                        slidingDoor.Interact(inventory);
+                    {
+                        if (colorCodeLock != null &&
+                            colorCodeLock.targetDoor == slidingDoor &&
+                            !slidingDoor.unlocked)
+                        {
+                            colorCodeLock.OpenLock();
+                        }
+                        else
+                        {
+                            slidingDoor.Interact(inventory);
+                        }
+                    }
 
                     return;
                 }
